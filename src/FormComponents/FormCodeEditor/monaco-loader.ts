@@ -1,8 +1,6 @@
 import { loader } from '@monaco-editor/react';
 
-export type MonacoSource = () => Promise<
-  typeof import('monaco-editor/esm/vs/editor/editor.api.js')
->;
+export type MonacoSource = () => Promise<typeof import('monaco-editor/editor')>;
 const pending = new WeakMap<MonacoSource, Promise<void>>();
 
 export function initializeMonaco(source: MonacoSource) {

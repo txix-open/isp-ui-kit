@@ -121,7 +121,7 @@ try {
     ${typeImports}
     export const customEditor: typeof FormCodeEditorWithLoader<{ value: string }> = FormCodeEditorWithLoader;
     export const editorApiLoader: FormCodeEditorWithLoaderProps<{ value: string }>['loadMonaco'] =
-      () => import('monaco-editor/esm/vs/editor/editor.api.js');
+      () => import('monaco-editor/editor');
     // @ts-expect-error A custom editor requires a Monaco loader.
     export const missingLoader: FormCodeEditorWithLoaderProps<{ value: string }>['loadMonaco'] = undefined;
   `,
@@ -164,14 +164,14 @@ try {
   `,
   );
   const jsonLoader = `
-    import EditorWorker from 'monaco-editor/esm/vs/editor/editor.worker.js?worker';
-    import JsonWorker from 'monaco-editor/esm/vs/language/json/json.worker.js?worker';
+    import EditorWorker from 'monaco-editor/editor/editor.worker.js?worker';
+    import JsonWorker from 'monaco-editor/languages/features/json/json.worker.js?worker';
     export async function loadMonaco() {
       globalThis.MonacoEnvironment = {
         getWorker: (_, label) => label === 'json' ? new JsonWorker() : new EditorWorker(),
       };
-      await import('monaco-editor/esm/vs/language/json/monaco.contribution.js');
-      return import('monaco-editor/esm/vs/editor/editor.api.js');
+      await import('monaco-editor/languages/features/json/register');
+      return import('monaco-editor/editor');
     }
   `;
   const demos = {

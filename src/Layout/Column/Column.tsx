@@ -15,7 +15,7 @@ import {
 import SimpleBar from 'simplebar-react';
 import 'simplebar-react/dist/simplebar.min.css';
 import 'react-resizable/css/styles.css';
-import { ResizableBox } from 'react-resizable';
+import { Resizable } from 'react-resizable';
 import { ColumnItem, ColumnProps } from './column.type';
 import ColumnHeaderTitle from './ColumnHeaderTitle';
 import ColumnActions from './ColumnActions';
@@ -282,15 +282,13 @@ const Column = <T extends object>({
     );
 
   return (
-    <ResizableBox
+    <Resizable
       minConstraints={[isCollapsed ? COLLAPSED_WIDTH : MIN_COLUMN_WIDTH, 0]}
-      className={`column ${appearance === 'modern' ? 'column--modern' : ''} ${isCollapsed ? 'collapsed' : ''} ${
-        isResizing ? 'resizing' : ''
-      }`}
       width={currentColumnWidth}
+      height={0}
+      onResize={(_, { size }) => setCurrentColumnWidth(size.width)}
       resizeHandles={['e']}
       axis="x"
-      data-cy="firstColumn"
       handle={
         <span
           className="custom-resize-handle"
@@ -351,143 +349,151 @@ const Column = <T extends object>({
         }
       }}
     >
-      <div className="column__header" inert={isCollapsed}>
-        <ColumnHeaderTitle
-          appearance={appearance}
-          showAddBtn={showAddBtn}
-          onAddItem={onAddItem}
-          selectionActions={
-            appearance === 'modern' && (showUpdateBtn || showRemoveBtn) ? (
-              <ColumnSelectionActions
-                key={selectedItemId}
-                selectedItemId={selectedItemId}
-                disabled={isDisabled || Boolean(isLoading)}
-                showUpdateBtn={showUpdateBtn}
-                showRemoveBtn={showRemoveBtn}
-                onUpdateItem={onUpdateItem}
-                onRemoveItem={onRemoveItem}
-                loadingRemove={loadingRemove}
-                disableRemovePopconfirm={disableRemovePopconfirm}
-                removeConfirmDescription={removeConfirmDescription}
-                onOpenChange={onOpenChange}
-              />
-            ) : undefined
-          }
-          totalItemsCount={totalItemsCount}
-          isSearching={Boolean(searchValue?.trim())}
-          title={title}
-          extraTitle={extraTitle}
-          tooltipTitle={tooltipTitle}
-          itemsCount={items.length}
-        />
-        <ColumnActions
-          appearance={appearance}
-          searchPlaceholder={searchPlaceholder}
-          searchValue={searchValue}
-          onChangeSearchValue={onChangeSearchValue}
-          showAddBtn={showAddBtn}
-          showUpdateBtn={showUpdateBtn}
-          showRemoveBtn={showRemoveBtn}
-          isDisabled={isDisabled}
-          selectedItemId={selectedItemId}
-          onAddItem={onAddItem}
-          onUpdateItem={onUpdateItem}
-          onRemoveItem={onRemoveItem}
-          loadingRemove={loadingRemove}
-          disableRemovePopconfirm={disableRemovePopconfirm}
-          removeConfirmDescription={removeConfirmDescription}
-          onOpenChange={onOpenChange}
-        />
-        {appearance === 'modern' ? (
-          <div className="column__modern-options">
-            <ColumnSortControls
-              sortableFields={sortableFields}
-              sortValue={sortValue}
-              directionValue={directionValue}
-              sortOptions={sortOptions}
-              onChangeDirectionValue={onChangeDirectionValue}
-              onSortChange={handleSortChange}
-            />
-            {searchFields.length > 0 && (
-              <Popover
-                trigger="click"
-                placement="bottomRight"
-                title="Поле поиска"
-                content={
-                  <div style={{ width: 220 }}>
-                    <ColumnSearchControls
-                      searchFields={searchFields}
-                      searchFieldValue={searchFieldValue}
-                      searchOptions={searchFields}
-                      onSearchChange={handleSearchChange}
-                    />
-                  </div>
-                }
-              >
-                <Button
-                  type="text"
-                  size="small"
-                  aria-label="Настройки поиска"
-                  title="Настройки поиска"
-                  icon={<SettingOutlined />}
-                />
-              </Popover>
-            )}
-          </div>
-        ) : (
-          <>
-            <ColumnSearchControls
-              searchFields={searchFields}
-              searchFieldValue={searchFieldValue}
-              searchOptions={searchFields}
-              onSearchChange={handleSearchChange}
-            />
-            <ColumnSortControls
-              sortableFields={sortableFields}
-              sortValue={sortValue}
-              directionValue={directionValue}
-              sortOptions={sortOptions}
-              onChangeDirectionValue={onChangeDirectionValue}
-              onSortChange={handleSortChange}
-            />
-          </>
-        )}
-      </div>
-      <SimpleBar
-        className="column__items"
-        inert={isCollapsed}
-        scrollableNodeProps={{ ref: scrollRef }}
+      <div
+        className={`column ${appearance === 'modern' ? 'column--modern' : ''} ${isCollapsed ? 'collapsed' : ''} ${
+          isResizing ? 'resizing' : ''
+        }`}
+        style={{ width: currentColumnWidth }}
+        data-cy="firstColumn"
       >
-        {appearance === 'modern' && !isLoading && items.length === 0 && (
-          <div className="column__empty" role="status">
-            <Empty
-              image={Empty.PRESENTED_IMAGE_SIMPLE}
-              description={
-                searchValue ? 'Ничего не найдено' : 'Пока нет элементов'
-              }
-            />
-            <p>
-              {searchValue
-                ? 'Попробуйте изменить запрос или поле поиска.'
-                : 'Добавьте первый элемент, чтобы начать работу.'}
-            </p>
-            {!searchValue && showAddBtn && (
-              <Button onClick={onAddItem}>Добавить элемент</Button>
-            )}
-          </div>
-        )}
-        <ColumnContent
-          shouldShowGroups={shouldShowGroups}
-          sortedGroupedItems={sortedGroupedItems}
-          activeGroupKeys={activeGroupKeys}
-          onCollapseChange={handleCollapseChange}
-          renderHeaderGroup={renderHeaderGroup}
-          renderItem={renderItem}
-          isLoading={isLoading}
-          hasItems={items.length > 0}
-        />
-      </SimpleBar>
-    </ResizableBox>
+        <div className="column__header" inert={isCollapsed}>
+          <ColumnHeaderTitle
+            appearance={appearance}
+            showAddBtn={showAddBtn}
+            onAddItem={onAddItem}
+            selectionActions={
+              appearance === 'modern' && (showUpdateBtn || showRemoveBtn) ? (
+                <ColumnSelectionActions
+                  key={selectedItemId}
+                  selectedItemId={selectedItemId}
+                  disabled={isDisabled || Boolean(isLoading)}
+                  showUpdateBtn={showUpdateBtn}
+                  showRemoveBtn={showRemoveBtn}
+                  onUpdateItem={onUpdateItem}
+                  onRemoveItem={onRemoveItem}
+                  loadingRemove={loadingRemove}
+                  disableRemovePopconfirm={disableRemovePopconfirm}
+                  removeConfirmDescription={removeConfirmDescription}
+                  onOpenChange={onOpenChange}
+                />
+              ) : undefined
+            }
+            totalItemsCount={totalItemsCount}
+            isSearching={Boolean(searchValue?.trim())}
+            title={title}
+            extraTitle={extraTitle}
+            tooltipTitle={tooltipTitle}
+            itemsCount={items.length}
+          />
+          <ColumnActions
+            appearance={appearance}
+            searchPlaceholder={searchPlaceholder}
+            searchValue={searchValue}
+            onChangeSearchValue={onChangeSearchValue}
+            showAddBtn={showAddBtn}
+            showUpdateBtn={showUpdateBtn}
+            showRemoveBtn={showRemoveBtn}
+            isDisabled={isDisabled}
+            selectedItemId={selectedItemId}
+            onAddItem={onAddItem}
+            onUpdateItem={onUpdateItem}
+            onRemoveItem={onRemoveItem}
+            loadingRemove={loadingRemove}
+            disableRemovePopconfirm={disableRemovePopconfirm}
+            removeConfirmDescription={removeConfirmDescription}
+            onOpenChange={onOpenChange}
+          />
+          {appearance === 'modern' ? (
+            <div className="column__modern-options">
+              <ColumnSortControls
+                sortableFields={sortableFields}
+                sortValue={sortValue}
+                directionValue={directionValue}
+                sortOptions={sortOptions}
+                onChangeDirectionValue={onChangeDirectionValue}
+                onSortChange={handleSortChange}
+              />
+              {searchFields.length > 0 && (
+                <Popover
+                  trigger="click"
+                  placement="bottomRight"
+                  title="Поле поиска"
+                  content={
+                    <div style={{ width: 220 }}>
+                      <ColumnSearchControls
+                        searchFields={searchFields}
+                        searchFieldValue={searchFieldValue}
+                        searchOptions={searchFields}
+                        onSearchChange={handleSearchChange}
+                      />
+                    </div>
+                  }
+                >
+                  <Button
+                    type="text"
+                    size="small"
+                    aria-label="Настройки поиска"
+                    title="Настройки поиска"
+                    icon={<SettingOutlined />}
+                  />
+                </Popover>
+              )}
+            </div>
+          ) : (
+            <>
+              <ColumnSearchControls
+                searchFields={searchFields}
+                searchFieldValue={searchFieldValue}
+                searchOptions={searchFields}
+                onSearchChange={handleSearchChange}
+              />
+              <ColumnSortControls
+                sortableFields={sortableFields}
+                sortValue={sortValue}
+                directionValue={directionValue}
+                sortOptions={sortOptions}
+                onChangeDirectionValue={onChangeDirectionValue}
+                onSortChange={handleSortChange}
+              />
+            </>
+          )}
+        </div>
+        <SimpleBar
+          className="column__items"
+          inert={isCollapsed}
+          scrollableNodeProps={{ ref: scrollRef }}
+        >
+          {appearance === 'modern' && !isLoading && items.length === 0 && (
+            <div className="column__empty" role="status">
+              <Empty
+                image={Empty.PRESENTED_IMAGE_SIMPLE}
+                description={
+                  searchValue ? 'Ничего не найдено' : 'Пока нет элементов'
+                }
+              />
+              <p>
+                {searchValue
+                  ? 'Попробуйте изменить запрос или поле поиска.'
+                  : 'Добавьте первый элемент, чтобы начать работу.'}
+              </p>
+              {!searchValue && showAddBtn && (
+                <Button onClick={onAddItem}>Добавить элемент</Button>
+              )}
+            </div>
+          )}
+          <ColumnContent
+            shouldShowGroups={shouldShowGroups}
+            sortedGroupedItems={sortedGroupedItems}
+            activeGroupKeys={activeGroupKeys}
+            onCollapseChange={handleCollapseChange}
+            renderHeaderGroup={renderHeaderGroup}
+            renderItem={renderItem}
+            isLoading={isLoading}
+            hasItems={items.length > 0}
+          />
+        </SimpleBar>
+      </div>
+    </Resizable>
   );
 };
 

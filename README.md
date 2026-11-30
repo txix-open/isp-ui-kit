@@ -22,13 +22,13 @@ import { FormCodeEditor, ReactJsonView, SearchInput } from 'isp-ui-kit';
 | Ant Design             | `>=6`     |
 | React Hook Form        | `^7.67.0` |
 | `@monaco-editor/react` | `^4.7.0`  |
-| `monaco-editor`        | `^0.55.1` |
+| `monaco-editor`        | `^0.58.0` |
 
 Именованные ESM-импорты позволяют сборщику исключать неиспользуемый код. `FormCodeEditor` загружает Monaco отдельно. Чтобы выбрать языки и воркеры в приложении, используйте `FormCodeEditorWithLoader`. [Настройка Monaco](docs/code-editor.md)
 
 ## Команды
 
-- `npm install` — установка зависимостей
+- Node.js 24 (`nvm use`), `npm ci` — установка зафиксированных зависимостей
 - `npm run build` — сборка пакета
 - `npm run check:package` — проверка npm-архива после сборки
 - `npm run storybook` — запуск storybook
@@ -117,3 +117,5 @@ PROJECTS=project1,project2,project3
 Связь URL с key/route, вложенные пункты и подключение router: [LayoutMenu в приложении](docs/layout-navigation.md).
 
 Встраивание главной и служебных страниц под шапку: [HomePage, ErrorPage и NotFoundPage](docs/layout-pages.md).
+
+Для проверки неопубликованной сборки dev-зависимость admin-kit может ссылаться на Git-коммит. Скрипт `prepare` собирает dist при установке из Git; npm-релиз для этого не требуется. Единственный override заменяет glob внутри Storybook docgen-плагина до исправления его собственной зависимости.

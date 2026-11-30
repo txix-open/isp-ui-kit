@@ -1,3 +1,9 @@
+## Обновление локальной сборки до 3.0.1
+
+Используйте `monaco-editor@^0.58.0`. Старые глубокие импорты `monaco-editor/esm/vs/...` заменены публичными: `monaco-editor/editor`, `monaco-editor/editor/editor.worker?worker`, `monaco-editor/languages/features/json/json.worker?worker` и аналогичными для CSS, HTML, TypeScript. Для выборочной загрузки JSON подключите `monaco-editor/languages/features/json/register`. [Полные примеры](code-editor.md).
+
+Разработка и проверки выполняются на Node.js 24. Сохраняются ESM/CJS и разделение Monaco на динамические чанки. TypeScript остаётся 6, Babel — 7, ESLint — 9 из-за совместимости текущих плагинов.
+
 # Переход с 2.x на 3.0.0
 
 Эта статья описывает изменения текущей ветки редизайна: ThreeColumns, SearchInput, ConfigTable, пять базовых полей формы и Select/TreeSelect/AutoComplete, переключатели и даты, ConfigForm, массивы и словари, CodeEditor, LayoutMenu и LayoutSider. Она не означает, что новая версия пакета уже опубликована. Номер версии и выпуск фиксируются отдельно в CHANGELOG.
@@ -27,7 +33,7 @@ npm install isp-ui-kit@3.0.0
 npm view isp-ui-kit@3.0.0 peerDependencies
 ```
 
-Сверьте требования опубликованного пакета с зависимостями приложения. На момент подготовки руководства требуется Ant Design >=6, React/React DOM >=18, React Hook Form ^7.67.0, @monaco-editor/react ^4.7.0 и monaco-editor ^0.55.1. Обновление с более ранних версий кита требует также выполнения предыдущих миграций.
+Сверьте требования опубликованного пакета с зависимостями приложения. На момент подготовки руководства требуется Ant Design >=6, React/React DOM >=18, React Hook Form ^7.67.0, @monaco-editor/react ^4.7.0 и monaco-editor ^0.58.0. Обновление с более ранних версий кита требует также выполнения предыдущих миграций.
 
 Компоненты подключаются именованными импортами из корня `isp-ui-kit`. Модульная ESM-сборка позволяет сборщику исключать неиспользуемый код и в прямых импортах, и в цепочке `isp-admin-ui → isp-admin-ui-kit → isp-ui-kit`. При обновлении согласуйте диапазон версий в обоих потребителях, если приложение также указывает `isp-ui-kit` напрямую.
 
