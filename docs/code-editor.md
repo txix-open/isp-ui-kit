@@ -21,11 +21,11 @@ React и React DOM уже должны быть установлены. Прим
 Создайте `src/monaco.ts`. Функция loadMonaco объявлена на уровне модуля, поэтому её ссылка не меняется при перерисовке формы. Workers загружаются с того же приложения, без CDN.
 
 ```ts
-import EditorWorker from 'monaco-editor/esm/vs/editor/editor.worker?worker';
-import JsonWorker from 'monaco-editor/esm/vs/language/json/json.worker?worker';
-import CssWorker from 'monaco-editor/esm/vs/language/css/css.worker?worker';
-import HtmlWorker from 'monaco-editor/esm/vs/language/html/html.worker?worker';
-import TypeScriptWorker from 'monaco-editor/esm/vs/language/typescript/ts.worker?worker';
+import EditorWorker from 'monaco-editor/editor/editor.worker?worker';
+import JsonWorker from 'monaco-editor/languages/features/json/json.worker?worker';
+import CssWorker from 'monaco-editor/languages/features/css/css.worker?worker';
+import HtmlWorker from 'monaco-editor/languages/features/html/html.worker?worker';
+import TypeScriptWorker from 'monaco-editor/languages/features/typescript/ts.worker?worker';
 
 let configured = false;
 
@@ -78,16 +78,16 @@ import { loadMonaco } from './monaco';
 Если экран редактирует только JSON, модуль `./monaco` можно сократить до двух воркеров:
 
 ```ts
-import EditorWorker from 'monaco-editor/esm/vs/editor/editor.worker.js?worker';
-import JsonWorker from 'monaco-editor/esm/vs/language/json/json.worker.js?worker';
+import EditorWorker from 'monaco-editor/editor/editor.worker.js?worker';
+import JsonWorker from 'monaco-editor/languages/features/json/json.worker.js?worker';
 
 export async function loadMonaco() {
   globalThis.MonacoEnvironment = {
     getWorker: (_moduleId, label) =>
       label === 'json' ? new JsonWorker() : new EditorWorker(),
   };
-  await import('monaco-editor/esm/vs/language/json/monaco.contribution.js');
-  return import('monaco-editor/esm/vs/editor/editor.api.js');
+  await import('monaco-editor/languages/features/json/register');
+  return import('monaco-editor/editor');
 }
 ```
 
