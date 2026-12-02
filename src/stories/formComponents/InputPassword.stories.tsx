@@ -22,6 +22,10 @@ const meta: Meta<typeof FormInputPassword> = {
     },
   },
   argTypes: {
+    autoComplete: {
+      description:
+        'По умолчанию false (new-password); true задаёт current-password. Можно передать строковый HTML-токен.',
+    },
     formItemProps: {
       control: false,
       description:
@@ -108,5 +112,11 @@ export const CustomVisibilityIcon: Story = {
   args: {
     iconRender: (visible) => <span>{visible ? 'Скрыть' : 'Показать'}</span>,
   },
+  render: Example.render,
+};
+
+export const Autocomplete: Story = {
+  name: 'Автозаполнение',
+  args: { autoComplete: true },
   render: Example.render,
 };

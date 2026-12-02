@@ -4,4 +4,9 @@ import { FieldValues } from 'react-hook-form';
 import { FormComponentProps } from '../formTypes';
 
 export type FormInputPasswordProps<TFormValues extends FieldValues> =
-  FormComponentProps<TFormValues> & TextFieldOptions & PasswordProps;
+  FormComponentProps<TFormValues> &
+    TextFieldOptions &
+    Omit<PasswordProps, 'autoComplete'> & {
+      /** Defaults to false; strings are forwarded as native autocomplete tokens. */
+      autoComplete?: boolean | PasswordProps['autoComplete'];
+    };
