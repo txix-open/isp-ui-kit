@@ -22,6 +22,10 @@ const meta: Meta<typeof FormInput> = {
     },
   },
   argTypes: {
+    autoComplete: {
+      description:
+        'По умолчанию false (off); true задаёт on. Можно передать строковый HTML-токен.',
+    },
     formItemProps: {
       control: false,
       description:
@@ -96,4 +100,10 @@ export const Validation: Story = {
       </StoryForm>
     );
   },
+};
+
+export const Autocomplete: Story = {
+  name: 'Автозаполнение',
+  args: { autoComplete: true },
+  render: Example.render,
 };

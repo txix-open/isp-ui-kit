@@ -4,6 +4,7 @@ import { FormInputPasswordProps } from './form-input-password.type';
 import BaseField from '../BaseField/BaseField';
 
 export default <T extends FieldValues>({
+  autoComplete = false,
   trimOnBlur = true,
   forwardEvents = false,
   control,
@@ -46,7 +47,13 @@ export default <T extends FieldValues>({
             if (forwardEvents) rest.onChange?.(event);
           }}
           onBlur={handleBlur}
-          autoComplete="new-password"
+          autoComplete={
+            typeof autoComplete === 'boolean'
+              ? autoComplete
+                ? 'current-password'
+                : 'new-password'
+              : autoComplete
+          }
         />
       )}
     </BaseField>
