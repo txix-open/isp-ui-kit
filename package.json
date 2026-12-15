@@ -1,6 +1,6 @@
 {
   "name": "isp-ui-kit",
-  "version": "3.0.0",
+  "version": "3.0.1",
   "description": "React UI kit for admin interfaces built with Ant Design, with layouts, form fields, data tables and JSON tools.",
   "main": "dist/index.cjs",
   "module": "dist/index.mjs",
