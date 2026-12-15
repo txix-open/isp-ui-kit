@@ -107,30 +107,34 @@
     background: #ffffff;
   }
 
-  .ant-table-tbody > tr.ant-table-row-selected > td {
-    background: #ffffff;
-    border-top: 1px solid #4d99f5;
-    border-bottom: 1px solid #4d99f5;
-  }
-
-  .ant-table-tbody
-    > tr.ant-table-row-selected
-    + tr.ant-table-row-selected
-    > td {
-    border-top-color: transparent;
-  }
-
-  .ant-table-tbody > tr.ant-table-row-selected > td.ant-table-column-sort,
   .ant-table-tbody > tr > td.ant-table-column-sort {
     background: #ffffff;
   }
 
-  .ant-table-tbody > tr.ant-table-row-selected > td:first-child {
-    border-left: 1px solid #4d99f5;
+  .ant-table-tbody
+    > tr.ant-table-row.ant-table-row-selected
+    > td.ant-table-cell {
+    // Перекрываем разделитель сверху, не добавляя вторую линию соседним строкам.
+    --pcs-selection-x: 0;
+    --pcs-selection-y: 0;
+    background: #ffffff;
+    border-bottom-color: #4d99f5;
+    box-shadow:
+      0 -1px 0 #4d99f5,
+      inset var(--pcs-selection-x) var(--pcs-selection-y) 0 #4d99f5;
+
+    &:first-child {
+      --pcs-selection-x: 1px;
+    }
+
+    &:last-child {
+      --pcs-selection-x: -1px;
+    }
   }
 
-  .ant-table-tbody > tr.ant-table-row-selected > td:last-child {
-    border-right: 1px solid #4d99f5;
+  // У последней строки нет нижнего разделителя, поэтому рисуем его внутри.
+  .ant-table-tbody > tr.ant-table-row-selected:last-child > td.ant-table-cell {
+    --pcs-selection-y: -1px;
   }
 
   .ant-table-thead > tr > th.ant-table-selection-column,
@@ -371,14 +375,20 @@
 
     svg {
       display: none;
-      width: 14px;
-      height: 14px;
+      width: 16px;
+      height: 16px;
     }
   }
 
-  &__checkbox-native:checked + &__checkbox-square {
-    border-color: #e7eaf3;
+  &__checkbox:hover &__checkbox-square {
+    background: #f3f7fd;
+  }
 
+  &__checkbox-native:focus-visible + &__checkbox-square {
+    border-color: #4d99f5;
+  }
+
+  &__checkbox-native:checked + &__checkbox-square {
     svg {
       display: block;
     }
