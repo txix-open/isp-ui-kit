@@ -3,6 +3,11 @@
 // Default design for ThreeColumns; classic remains available explicitly.
 .column.column--modern {
   --column-accent: var(--ant-color-primary, #1677ff);
+  --column-focus: color-mix(
+    in srgb,
+    var(--column-accent) 70%,
+    var(--ant-color-text, currentColor)
+  );
   --column-border: var(--ant-color-border-secondary, #e8ecf2);
   position: relative;
   display: flex;
@@ -108,7 +113,7 @@
     }
 
     &:focus-visible {
-      outline: 2px solid var(--column-accent);
+      outline: 2px solid var(--column-focus);
       outline-offset: 2px;
     }
   }
@@ -176,6 +181,12 @@
       width: 24px;
       height: 24px;
     }
+    &:focus-visible .custom-resize-handle__toggle,
+    &__toggle:focus-visible {
+      outline: 2px solid var(--column-focus);
+      outline-offset: 2px;
+    }
+
     &:focus-within .custom-resize-handle__toggle {
       opacity: 1;
     }
@@ -190,6 +201,11 @@
   &.collapsed {
     border: 0;
     box-shadow: none;
+
+    .custom-resize-handle__toggle {
+      opacity: 1;
+      color: var(--ant-color-text-secondary, #526174);
+    }
 
     .column__header,
     .column__items {
@@ -283,7 +299,7 @@
     outline: none;
   }
   .column__items__item:has(.column__item-select:focus-visible) {
-    outline: 2px solid var(--column-accent);
+    outline: 2px solid var(--column-focus);
     outline-offset: 2px;
   }
   .column__modern-heading-actions {
